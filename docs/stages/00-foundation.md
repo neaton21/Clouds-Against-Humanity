@@ -14,22 +14,22 @@ Cost: $0. Nothing in this stage is billed. Phase id `stage-0`, ceiling $30 (`pha
 Do these by hand in the DigitalOcean console and the password manager before the first apply. When an item is done, fill in its `Verified on:` line.
 
 - [ ] Two-factor authentication on the account; recovery codes in the password manager.
-  Verified on:
+  Verified on: 11/26/26
 - [ ] Billing alerts set at $10 and $25 (below the $30 ceiling).
-  Verified on:
+  Verified on:11/26/26
 - [ ] Token A: custom write scopes from [the scope table](../spacelift-secrets.md#4a-digitalocean-token-scopes), 90-day expiry, stored only in Doppler, used only by Spacelift.
-  Verified on:
+  Verified on:11/26/26
 - [ ] Token B: custom read-only scopes from the same table, 90-day expiry, for interactive tooling.
-  Verified on:
+  Verified on:11/26/26
 - [ ] *(Author-specific; skip if you have no such tool.)* The token currently behind the `do-droplets` MCP server is identified; if it is write-scoped, it is replaced with Token B.
-  Verified on:
+  Verified on:SKIP
 - [ ] Rotation date for both tokens recorded in the password manager (not in this repo).
-  Verified on:
+  Verified on:11/26/26
 
 ## 3. Choices to confirm before apply
 
 - Region: `tor1` is the default. The price table (`docs/cost-prices.json`) is not region-specific; it records list prices retrieved on 2026-10-10 for the listed sizes. Check the availability and price of a size in another region before changing region.
-- VPC CIDR: DigitalOcean rejects a VPC range that overlaps another VPC anywhere in the account, even in a different region (`422 This range/size overlaps with another VPC network`). A default VPC cannot be deleted, so an old region's VPC can keep its range for good: pick a range no VPC in the account already uses. Also confirm that `10.78.0.0/24` does not overlap any home or lab range you connect to. Compare against your router's routing table. Record only "no overlap confirmed" in this repo, never the ranges themselves. If it overlaps, set `vpc_ip_range` to another private range.
+- VPC CIDR: DigitalOcean rejects a VPC range that overlaps another VPC anywhere in the account, even in a different region (`422 This range/size overlaps with another VPC network`). A default VPC cannot be deleted, so an old region's VPC can keep its range for good: pick a range no VPC in the account already uses. Also confirm that `10.78.0.0/24` does not overlap any home or lab range you connect to. Compare against your router's routing table. Record only "no overlap confirmed" in this repo, never the ranges themselves. If it overlaps, set `vpc_ip_range` to another private range. - NO OVERLAP CONFIRMED 
 - License of this repository: Apache-2.0 (see `LICENSE` and `NOTICE`), matching the author's other repositories.
 
 ## 4. Bootstrap order
